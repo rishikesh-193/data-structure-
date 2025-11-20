@@ -1,0 +1,30 @@
+//insertion sort
+#include <stdio.h>
+void insertionSort(int arr[], int n) {
+    int i, key, j;
+    // Start from the second element (index 1) and consider it the 'key'
+    for (i = 1; i < n; i++) {
+        key = arr[i];
+        j = i - 1;
+        // Move elements of arr[0..i-1], that are greater than key,
+        // to one position ahead of their current position
+        while (j >= 0 && arr[j] > key) {
+            arr[j + 1] = arr[j];
+            j = j - 1;
+        }
+        // Insert the key into the correct position
+        arr[j + 1] = key;
+    }
+}
+// Example usage:
+int main() {
+    int array[] = {12, 11, 13, 5, 6};
+    int n = sizeof(array) / sizeof(array[0]);
+    insertionSort(array, n);
+    printf("Sorted array: ");
+    for (int k = 0; k < n; k++) {
+        printf("%d ", array[k]);
+    }
+    printf("\n"); // Output: 5 6 11 12 13 
+    return 0;
+}
